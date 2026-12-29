@@ -67,7 +67,7 @@ namespace Contensive.Addons.Tools.Addons {
                 // -- admin required (also enforced by <Admin>Yes</Admin> in the collection)
                 if (!cp.User.IsAdmin) { return "{\"error\":\"admin required\"}"; }
                 //
-                string action = cp.Doc.GetText("action").Trim().ToLowerInvariant();
+                string action = cp.Doc.GetTextUnsafe("action").Trim().ToLowerInvariant();
                 switch (action) {
                     case "status": return status(cp);
                     case "acquire": return acquire(cp);
@@ -92,7 +92,7 @@ namespace Contensive.Addons.Tools.Addons {
         /// </summary>
         private static string readRaw(CPBaseClass cp, string name) {
             using (DataTable dt = cp.Db.ExecuteQuery($"select top 1 FieldValue from ccSetup where (active>0)and(name={cp.Db.EncodeSQLText(name)}) order by id")) {
-                return dt?.Rows.Count > 0 ? cp.Utils.EncodeText(dt.Rows[0][0]) : "";
+                return dt?.Rows.Count > 0 ? cp.Utils.EncodeTextUnsafe(dt.Rows[0][0]) : "";
             }
         }
         //
@@ -214,9 +214,9 @@ namespace Contensive.Addons.Tools.Addons {
         // ====================================================================================================
         //
         private static string acquire(CPBaseClass cp) {
-            string who = capTrim(cp.Doc.GetText("who"));
-            string jobId = capTrim(cp.Doc.GetText("jobId"));
-            string kind = normalizeKind(cp.Doc.GetText("kind"));
+            string who = capTrim(cp.Doc.GetTextUnsafe("who"));
+            string jobId = capTrim(cp.Doc.GetTextUnsafe("jobId"));
+            string kind = normalizeKind(cp.Doc.GetTextUnsafe("kind"));
             int leaseMinutes = clampLease(cp.Doc.GetInteger("leaseMinutes"));
             //
             if (string.IsNullOrWhiteSpace(who)) { return "{\"error\":\"who parameter is required.\"}"; }
@@ -274,7 +274,7 @@ namespace Contensive.Addons.Tools.Addons {
         // ====================================================================================================
         //
         private static string renew(CPBaseClass cp) {
-            string who = capTrim(cp.Doc.GetText("who"));
+            string who = capTrim(cp.Doc.GetTextUnsafe("who"));
             int leaseMinutes = clampLease(cp.Doc.GetInteger("leaseMinutes"));
             if (string.IsNullOrWhiteSpace(who)) { return "{\"error\":\"who parameter is required.\"}"; }
             //
@@ -310,7 +310,7 @@ namespace Contensive.Addons.Tools.Addons {
         // ====================================================================================================
         //
         private static string release(CPBaseClass cp) {
-            string who = capTrim(cp.Doc.GetText("who"));
+            string who = capTrim(cp.Doc.GetTextUnsafe("who"));
             bool force = cp.Doc.GetBoolean("force");
             if (string.IsNullOrWhiteSpace(who)) { return "{\"error\":\"who parameter is required.\"}"; }
             //

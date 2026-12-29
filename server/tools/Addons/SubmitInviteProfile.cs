@@ -15,11 +15,11 @@ namespace Contensive.Addons.Tools.Addons
                 if (cp.User.IsRecognized) {
                     cp.User.Logout();
                 }
-                string userGuid = cp.Doc.GetText("userId");
+                string userGuid = cp.Doc.GetTextUnsafe("userId");
                 if (string.IsNullOrEmpty(userGuid)) { return getErrorResponse("The invited user could not be found. This invitation is no longer valid."); }
                 //
                 // -- validate the invitation token
-                string encryptedToken = cp.Doc.GetText("token");
+                string encryptedToken = cp.Doc.GetTextUnsafe("token");
                 if (string.IsNullOrEmpty(encryptedToken)) { return getErrorResponse("This invitation is not valid. The invitation token is missing."); }
                 userInvitationClass userInvitation;
                 try {
@@ -39,19 +39,19 @@ namespace Contensive.Addons.Tools.Addons
                     return getErrorResponse("This invitation is not valid. The user does not match the invitation.");
                 }
                 //
-                string email = cp.Doc.GetText("email");
+                string email = cp.Doc.GetTextUnsafe("email");
                 if (string.IsNullOrEmpty(email)) { return getErrorResponse("Email address is required."); }
                 //
                 var emailDup = DbBaseModel.createFirstOfList<PersonModel>(cp, $"(email={cp.Db.EncodeSQLText(email)})and(ccguid<>{cp.Db.EncodeSQLText(userGuid)})", "id");
                 if (emailDup != null) { return getErrorResponse("There is another user with this email address. The changes could not be saved."); }
                 //
-                string username = cp.Doc.GetText("username");
+                string username = cp.Doc.GetTextUnsafe("username");
                 if (string.IsNullOrEmpty(username)) { return getErrorResponse("Username is required."); }
                 //
                 var usernameDup = DbBaseModel.createFirstOfList<PersonModel>(cp, $"(username={cp.Db.EncodeSQLText(username)})and(ccguid<>{cp.Db.EncodeSQLText(userGuid)})", "id");
                 if (usernameDup != null) { return getErrorResponse("There is another user with this username. The changes could not be saved."); }
                 //
-                string password = cp.Doc.GetText("password");
+                string password = cp.Doc.GetTextUnsafe("password");
                 if (string.IsNullOrEmpty(password)) { return getErrorResponse("Password is required."); }
                 //
                 var user = DbBaseModel.create<PersonModel>(cp, userGuid);
@@ -60,8 +60,8 @@ namespace Contensive.Addons.Tools.Addons
                 string errorMessage = "";
                 if(!cp.User.IsNewLoginOK(user.id, username, password, ref errorMessage) ) { return getErrorResponse(errorMessage); }
                 //
-                string firstName = cp.Doc.GetText("firstName");
-                string lastName = cp.Doc.GetText("lastName");
+                string firstName = cp.Doc.GetTextSafe("firstName");
+                string lastName = cp.Doc.GetTextSafe("lastName");
                 if (string.IsNullOrEmpty(firstName) || string.IsNullOrEmpty(lastName)) { return getErrorResponse("First and last name are required."); }
                 //
                 user.email = email;
@@ -72,6 +72,9 @@ namespace Contensive.Addons.Tools.Addons
                 user.save(cp);
                 //
                 if (!cp.User.SetPassword(password, user.id, ref errorMessage)) { return getErrorResponse(errorMessage); }
+                //
+                // -- log the user into their new account
+                cp.User.LoginByID(user.id);
                 //
                 return new RemoteReturnObj {
                     success = true,

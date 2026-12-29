@@ -5,7 +5,7 @@ namespace Contensive.Addons.Tools {
 
         public const string layoutInviteProfileGuid = "{76731E3C-8FD8-45D5-8F9C-F1265E807777}";
         public const string layoutInviteProfileName = "Invite Users Form Layout";
-        public const string layoutInviteProfileCdnPathFilename = @"tools\InviteUsersForm.html";
+        public const string layoutInviteProfileCdnPathFilename = "InviteUsersForm.html";
 
         public const string guidPortalShareTools = "{e4d011e9-9f3b-4f7e-8ec3-f4fcc2a20455}";
         public const string guidPortalFeatureInviteUsers = "{0212F265-EF7C-49B4-8A8E-BBDB6B6EC540}";

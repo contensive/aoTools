@@ -28,7 +28,7 @@ namespace Contensive.Addons.Tools {
                 form.addFormButton("Create Foreign Keys");
                 form.addFormButton("Cancel");
 
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
 
                 if (button == "Cancel") {
                     return string.Empty;

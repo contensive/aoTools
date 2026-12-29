@@ -28,12 +28,12 @@ namespace Contensive.Addons.Tools {
                 form.description = "This tool invites users to create a profile on the site. Enter a list of email addresses separated by commas. If no current user exists with this email, a new user will be created. They will be sent an email invitation to add or update their profile.";
                 form.isOuterContainer = true;
                 form.includeForm = true;
-                string inviteUsersList = cp.Doc.GetText("inviteUsersEmailList");
+                string inviteUsersList = cp.Doc.GetTextUnsafe("inviteUsersEmailList");
                 bool makeUsersAdmin = cp.Doc.GetBoolean("inviteUsersMakeAdmin");
                 int addUsersToGroup = cp.Doc.GetInteger("inviteUsersAddToGroup");
                 int addUsersToAccount = cp.Doc.GetInteger("inviteUsersAddToAccount");
                 int addUsersToOrganization = cp.Doc.GetInteger("inviteUsersAddToOrganization");
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
                 StringBuilder formBody = new();
                 bool allowAccounts = cp.Content.IsField("abAccounts", "id");
                 if (button.Equals(buttonInviteUsers)) {
@@ -79,7 +79,7 @@ namespace Contensive.Addons.Tools {
                         string linkToken = cp.Security.EncryptTwoWay(cp.JSON.Serialize(userInvitation));
                         var encodedLinkStringBytes = System.Text.Encoding.UTF8.GetBytes(linkToken);
                         string encodedLinkString = System.Convert.ToBase64String(encodedLinkStringBytes);
-                        string url = cp.Http.WebAddressProtocolDomain + "/InviteProfilePage?token=" + encodedLinkString;
+                        string url = $"{cp.Http.WebAddressProtocolDomain}/InviteProfilePage?token={encodedLinkString}";
                         //
                         //send the email
                         string safeHost = cp.Utils.EncodeTextSafe(cp.Request.Host);

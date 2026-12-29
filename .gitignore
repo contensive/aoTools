@@ -252,11 +252,12 @@ paket-files/
 *.sln.iml
 WebDeploymentPackage/Setup.msi
 
+# Collection zip files
+collections/**/*.zip
+
 # User ignores
 /source/CliSetup.out.txt
 /source/Cli.Installer/componentsGenerated.wxs
 WebDeploymentPackage/
 etc/TestApps/TestApps/TestApps.zip
-collections/Ecommerce/uiCatalog.zip
-collections/Ecommerce/uiEcommerce.zip
 nul

@@ -6,7 +6,11 @@
       "Bash(cmd.exe //c \"c:\\\\Git\\\\aoTools\\\\scripts\\\\build.cmd\")",
       "WebFetch(domain:raw.githubusercontent.com)",
       "Bash(git -C \"c:/Git/aoTools\" status --short)",
-      "Bash(dotnet build:*)"
+      "Bash(dotnet build:*)",
+      "Bash(git -C \"C:\\\\Git\\\\contensive-skills\" pull)",
+      "Bash(git rm:*)",
+      "WebFetch(domain:contensive.github.io)",
+      "Bash(npx:*)"
     ],
     "deny": [],
     "ask": []

@@ -4,19 +4,22 @@
   xsi:noNamespaceSchemaLocation="https://contensive.s3.amazonaws.com/xsd/Collection.xsd"
 >
 	<HelpLink></HelpLink>
-	<Help></Help>
+	<Help>Streamline common administrative tasks with a set of ready-to-use portal tools. Invite new users in bulk by pasting a list of email addresses, optionally assigning them to groups, organizations, or admin roles. Invited users receive a branded email with a secure link to a self-service registration page where they set their own credentials and are automatically logged in. Diagnose and manage the application cache with a visual tool that lets you inspect, store, or clear cached values. Generate a full database schema reference documenting every table, field, data type, and foreign key relationship. Create SQL Server foreign key constraints across all lookup fields in one click to support schema diagrams and data integrity reviews.</Help>
 	<ImportCollection name="Share">{3E7F5452-0E48-439F-9C14-D195019EBA78}</ImportCollection>
 	<Addon name="Tools OnInstall" guid="{E6D0895D-D738-42B6-ACC3-A189C18EDF68}" type="Tool">
 		<DotNetClass><![CDATA[Contensive.Addons.Tools.OnInstallClass]]></DotNetClass>
+		<RemoteMethod>No</RemoteMethod>
 	</Addon>
 	<Addon name="Sql Server Schema" guid="{AA53F528-D79C-41B6-96D0-6DDFCB7DA9D1}" type="Tool">
 		<DotNetClass><![CDATA[Contensive.Addons.Tools.SqlSchemaTool]]></DotNetClass>
 		<Admin>Yes</Admin>
+		<RemoteMethod>No</RemoteMethod>
 		<BlockEditTools>Yes</BlockEditTools>
 	</Addon>
 	<Addon name="Invite Users" guid="{AAF9CA71-B9F4-4064-A032-0F8D12701149}" type="Tool">
 		<DotNetClass><![CDATA[Contensive.Addons.Tools.InviteUsersTool]]></DotNetClass>
 		<Admin>Yes</Admin>
+		<RemoteMethod>No</RemoteMethod>
 		<BlockEditTools>Yes</BlockEditTools>
 	</Addon>
 	<Addon name="SubmitInviteProfile" guid="{F1123132-7F43-4D51-9D08-2C81F6E529E7}" type="Add-on">
@@ -32,9 +35,7 @@
 		<Diagnostic>No</Diagnostic>
 		<ArgumentList> </ArgumentList>
 		<Styles> </Styles>
-		<Scripting Language="VBScript" EntryPoint="" Timeout="5000">
-		<Code> </Code>
-		</Scripting>
+		<Scripting Language="" EntryPoint="" Timeout="5000"/>
 	</Addon>
 	<Addon name="InviteProfilePage" guid="{2459C93D-8238-4513-9D4A-C092C1DCCC15}" type="Add-on">
 		<DotNetClass><![CDATA[Contensive.Addons.Tools.InviteProfilePage]]></DotNetClass>
@@ -44,21 +45,13 @@
 		<Template>No</Template>
 		<Email>No</Email>
 		<RemoteMethod>Yes</RemoteMethod>
+		<HtmlDocument>Yes</HtmlDocument>
 		<IsInline>No</IsInline>
 		<BlockEditTools>Yes</BlockEditTools>
 		<Diagnostic>No</Diagnostic>
 		<ArgumentList> </ArgumentList>
 		<Styles> </Styles>
-		<Scripting Language="VBScript" EntryPoint="" Timeout="5000">
-		<Code> </Code>
-		</Scripting>
-		<OtherHeadTags><![CDATA[
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta2/js/bootstrap-select.min.js" integrity="sha512-FHZVRMUW9FsXobt+ONiix6Z0tIkxvQfxtCSirkKc5Sb4TKHmqq1dZa8DphF0XqKb3ldLu/wgMa8mT6uXiLlRlw==" crossorigin="anonymous" referrerpolicy="no-referrer" ></script>
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta2/css/bootstrap-select.min.css" integrity="sha512-mR/b5Y7FRsKqrYZou7uysnOdCIJib/7r5QeJMFvLNHNhtye3xJp1TdJVPLtetkukFn227nKpXD9OjUc09lx97Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-		]]></OtherHeadTags>
-		<JSHeadScriptSrc><![CDATA[https://code.jquery.com/jquery-3.2.1.slim.min.js]]></JSHeadScriptSrc>
-		<IncludeAddon name="JQuery" guid="{9C882078-0DAC-48E3-AD4B-CF2AA230DF80}"/>
-		<IncludeAddon name="Bootstrap" guid="{EF1FD66C-D62F-4BD2-BF07-38F47996EBB3}"/>
+		<Scripting Language="" EntryPoint="" Timeout="5000"/>
 	</Addon>
 	<Addon name="TestLockRemoteMethod" guid="{F2B17F96-8BA4-4B9F-8A2A-36D314B8CA2E}" type="Add-on">
 		<DotNetClass><![CDATA[Contensive.Addons.Tools.Addons.TestLockRemoteMethod]]></DotNetClass>
@@ -73,18 +66,18 @@
 		<Diagnostic>No</Diagnostic>
 		<ArgumentList> </ArgumentList>
 		<Styles> </Styles>
-		<Scripting Language="VBScript" EntryPoint="" Timeout="5000">
-		<Code> </Code>
-		</Scripting>
+		<Scripting Language="" EntryPoint="" Timeout="5000"/>
 	</Addon>
 	<Addon name="Cache Tool" guid="{7B5B8150-62BE-40F4-A66A-7CC74D99BA76}" type="Tool">
 		<DotNetClass><![CDATA[Contensive.Addons.Tools.CacheToolClass]]></DotNetClass>
 		<Admin>Yes</Admin>
+		<RemoteMethod>No</RemoteMethod>
 		<BlockEditTools>Yes</BlockEditTools>
 	</Addon>
 	<Addon name="Create SQL Foreign Keys" guid="{3D8F5C2E-9A7B-4F1D-B3E2-6C4A8D5E1F9B}" type="Tool">
 		<DotNetClass><![CDATA[Contensive.Addons.Tools.CreateSqlForeignKeysTool]]></DotNetClass>
 		<Admin>Yes</Admin>
+		<RemoteMethod>No</RemoteMethod>
 		<BlockEditTools>Yes</BlockEditTools>
 	</Addon>
 	<data>

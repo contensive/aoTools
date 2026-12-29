@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
-using System.Net.NetworkInformation;
 using System.Reflection;
 using System.Text;
 //
@@ -14,8 +13,6 @@ namespace Contensive.Addons.Tools {
     /// Basic Cache Tool
     /// </summary>
     public class SqlSchemaTool : Contensive.BaseClasses.AddonBaseClass {
-        //
-        public static Dictionary<int, string> tableNameDict = [];
         //
         //====================================================================================================
         /// <summary>
@@ -38,7 +35,7 @@ namespace Contensive.Addons.Tools {
                 } else {
                     form.addFormButton("Create Schema");
                 }
-                if (cp.Request.GetText("button") != "Create Schema" && cp.Request.GetText("button") != "Refresh Schema") {
+                if (cp.Request.GetTextUnsafe("button") != "Create Schema" && cp.Request.GetTextUnsafe("button") != "Refresh Schema") {
                     //
                     // -- no button pressed, return cached body if it exists
                     form.body = bodyCache;
@@ -52,8 +49,9 @@ namespace Contensive.Addons.Tools {
                     string[] fieldTypes = fieldTypesCsv.Split(',');
                     string dbFieldTypesCsv = "int,nvarchar(255),nvarchar(max),int,datetime2(7),nvarchar(255),int,int,float,nvarchar(255),nvarchar(255),float,int identity primary key,int,int,nvarchar(255),nvarchar(255),nvarchar(255),nvarchar(255),nvarchar(255),nvarchar(max),nvarchar(255),nvarchar(max),nvarchar(255)";
                     string[] dbFieldTypes = dbFieldTypesCsv.Split(',');
+                    var tableNameCache = new Dictionary<int, string>();
                     foreach (var content in DbBaseModel.createList<ContentModel>(cp, "(active<>0)", "name,id")) {
-                        string tableName = getTableName(cp, content.id);
+                        string tableName = getTableName(cp, content.id, tableNameCache);
                         if (string.IsNullOrEmpty(tableName)) { continue; }
                         body.Append($"<li><b>{cp.Utils.EncodeTextSafe(tableName)}</b> ({cp.Utils.EncodeTextSafe(content.name)})");
                         body.Append("<ul>");
@@ -64,7 +62,7 @@ namespace Contensive.Addons.Tools {
                             int fieldIndex = field.type - 1;
                             fieldDetails.Append(fieldIndex > -1 && fieldIndex < 25 ? $"<li>{dbFieldTypes[field.type - 1]} (used as {fieldTypes[field.type - 1]})</li>" : "<li>(unknown type)</li>");
                             if (field.type == 7) {
-                                string tableNameLookup = getTableName(cp, field.lookupContentId);
+                                string tableNameLookup = getTableName(cp, field.lookupContentId, tableNameCache);
                                 if (!string.IsNullOrEmpty(tableNameLookup)) { fieldDetails.Append($"<li>Foreign Key referencing {cp.Utils.EncodeTextSafe(tableNameLookup)}.id</li>"); }
                             }
                             if (field.authorable) {
@@ -84,18 +82,17 @@ namespace Contensive.Addons.Tools {
                                 string fieldHelp = fieldHelpList.First().helpDefault;
                                 fieldDetails.Append(string.IsNullOrWhiteSpace(fieldHelp) ? "" : $"<li>{cp.Utils.EncodeTextSafe(fieldHelp)}</li>");
                             }
-                            if (fieldDetails.Length > 0) { body.Append("<ul>" + fieldDetails.ToString() + "</ul>"); }
+                            if (fieldDetails.Length > 0) { body.Append($"<ul>{fieldDetails}</ul>"); }
                             body.Append("</li>");
                         }
                         body.Append("</ul>");
                         body.Append("</li>");
                     }
-                    form.body = "</ul>";
                     form.body = body.ToString();
                     cp.PrivateFiles.Save("sqlSchemaToolCache.txt", body.ToString());
                 }
                 //
-                return form.getHtml(cp);
+                return form.getHtml();
             } catch (Exception ex) {
                 cp.Site.ErrorReport(ex);
                 throw;
@@ -109,12 +106,12 @@ namespace Contensive.Addons.Tools {
         /// <param name="cp"></param>
         /// <param name="contentId"></param>
         /// <returns></returns>
-        private static string getTableName(CPBaseClass cp, int contentId) {
-            if (tableNameDict.ContainsKey(contentId)) { return tableNameDict[contentId]; }
+        private static string getTableName(CPBaseClass cp, int contentId, Dictionary<int, string> cache) {
+            if (cache.ContainsKey(contentId)) { return cache[contentId]; }
             using (DataTable dt = cp.Db.ExecuteQuery($"select t.name from cccontent c left join cctables t on t.id=c.contentTableId where c.id={cp.Db.EncodeSQLNumber(contentId)}")) {
                 if (dt.Rows.Count <= 0) { return ""; }
                 string tableName = dt.Rows[0][0].ToString();
-                tableNameDict.Add(contentId, tableName);
+                cache.Add(contentId, tableName);
                 return tableName;
             }
         }

@@ -33,9 +33,9 @@ namespace Contensive.Addons.Tools {
                 form.description = "Use this tool to get/store/invalidate the application's cache.";
                 form.isOuterContainer = true;
                 //
-                string cacheKey = cp.Doc.GetText("cacheKey");
-                string cacheValue = cp.Doc.GetText("cacheValue");
-                string button = cp.Doc.GetText("button");
+                string cacheKey = cp.Doc.GetTextUnsafe("cacheKey");
+                string cacheValue = cp.Doc.GetTextUnsafe("cacheValue");
+                string button = cp.Doc.GetTextUnsafe("button");
                 //
                 StringBuilder formBody = new();
 

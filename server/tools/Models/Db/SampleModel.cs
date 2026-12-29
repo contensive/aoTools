@@ -5,11 +5,11 @@ using System;
 
 namespace Contensive.Addons.Tools {
     namespace Models.Db {
-        public class SampleModel : Contensive.DesignBlockBase.Models.Db.SettingsBaseModel {
+        public class SampleModel : SettingsBaseModel {
             /// <summary>
             /// table definition
             /// </summary>
-            public static readonly DbBaseTableMetadataModel tableMetadata = new DbBaseTableMetadataModel("blank", "blank", "default", false);
+            public static readonly DbBaseTableMetadataModel tableMetadata = new("blank", "blank", "default", false);
             //====================================================================================================
             //
             // -- sample model properties. Each property name matches a database field, and the type matches the Contensive use case.

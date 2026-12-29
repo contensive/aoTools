@@ -14,10 +14,8 @@ namespace Contensive.Addons.Tools {
                 if (cp.User.IsRecognized) {
                     cp.User.Logout();
                 }
-                cp.Addon.ExecuteByUniqueName("Bootstrap");
-                //
                 // if there is a token check if it is a valid verification email guid, if it is return the registration form
-                string encryptedToken = cp.Doc.GetText("token");
+                string encryptedToken = cp.Doc.GetTextUnsafe("token");
                 if (string.IsNullOrEmpty(encryptedToken)) { return getMergedLayout(cp, new InviteProfileReplaceObj("The invitation is not valid because the invitation token is blank.")); }
                 //
                 // -- decode the token
