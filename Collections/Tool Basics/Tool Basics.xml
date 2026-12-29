@@ -60,6 +60,23 @@
 		<IncludeAddon name="JQuery" guid="{9C882078-0DAC-48E3-AD4B-CF2AA230DF80}"/>
 		<IncludeAddon name="Bootstrap" guid="{EF1FD66C-D62F-4BD2-BF07-38F47996EBB3}"/>
 	</Addon>
+	<Addon name="TestLockRemoteMethod" guid="{F2B17F96-8BA4-4B9F-8A2A-36D314B8CA2E}" type="Add-on">
+		<DotNetClass><![CDATA[Contensive.Addons.Tools.Addons.TestLockRemoteMethod]]></DotNetClass>
+		<Category></Category>
+		<Admin>Yes</Admin>
+		<Content>No</Content>
+		<Template>No</Template>
+		<Email>No</Email>
+		<RemoteMethod>Yes</RemoteMethod>
+		<IsInline>No</IsInline>
+		<BlockEditTools>Yes</BlockEditTools>
+		<Diagnostic>No</Diagnostic>
+		<ArgumentList> </ArgumentList>
+		<Styles> </Styles>
+		<Scripting Language="VBScript" EntryPoint="" Timeout="5000">
+		<Code> </Code>
+		</Scripting>
+	</Addon>
 	<Addon name="Cache Tool" guid="{7B5B8150-62BE-40F4-A66A-7CC74D99BA76}" type="Tool">
 		<DotNetClass><![CDATA[Contensive.Addons.Tools.CacheToolClass]]></DotNetClass>
 		<Admin>Yes</Admin>
